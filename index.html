@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar Sales Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Northstar home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg>
+        </span>
+        <span>Northstar</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-item active" href="#overview">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Overview
+        </a>
+        <a class="nav-item" href="#monthly">
+          <svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m5 7H2"/></svg>
+          Analytics
+        </a>
+        <a class="nav-item" href="#products">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+          Products
+        </a>
+        <a class="nav-item" href="#cities">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+          Markets
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="profile" type="button" aria-label="Open profile">
+          <span class="avatar">AR</span>
+          <span class="profile-copy"><strong>Alex Rivera</strong><small>Sales Manager</small></span>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SALES OVERVIEW</p>
+          <h1>Good morning, Alex</h1>
+        </div>
+        <div class="header-actions">
+          <input id="datasetInput" type="file" accept=".csv,text/csv" hidden />
+          <button class="upload-button" id="uploadButton" type="button" aria-label="Upload sales CSV dataset">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg>
+            Upload dataset
+          </button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="export-button" id="exportButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            Export report
+          </button>
+        </div>
+      </header>
+
+      <section class="metrics" id="overview" aria-label="Key metrics">
+        <article class="metric-card">
+          <div class="metric-heading"><span>Total revenue</span><span class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H7"/></svg></span></div>
+          <strong id="totalRevenue">$34.47M</strong>
+          <p>Across selected dataset</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-heading"><span>Orders</span><span class="metric-icon violet"><svg viewBox="0 0 24 24"><path d="M6 2h12l2 5H4l2-5Zm-2 5h16v14H4V7Z"/><path d="M9 12h6"/></svg></span></div>
+          <strong id="orderCount">178,437</strong>
+          <p>Unique orders</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-heading"><span>Units sold</span><span class="metric-icon orange"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5ZM3 8l9 5 9-5"/></svg></span></div>
+          <strong id="unitsSold">208,812</strong>
+          <p>Total quantity</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-heading"><span>Avg. order value</span><span class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-4 3 3 6-7"/></svg></span></div>
+          <strong id="averageOrder">$193.15</strong>
+          <p>Revenue per unique order</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel revenue-panel" id="monthly">
+          <div class="panel-header">
+            <div><p class="panel-kicker">PERFORMANCE</p><h2>Revenue trend</h2></div>
+            <div class="segmented" aria-label="Chart range">
+              <button type="button" data-range="6">6M</button>
+              <button type="button" class="active" data-range="12">12M</button>
+            </div>
+          </div>
+          <div class="chart-summary"><strong id="chartTotal">$34.47M</strong><span id="datasetStatus">2019 sales dataset</span></div>
+          <div class="line-chart" id="revenueChart" aria-label="Monthly revenue line chart"></div>
+        </article>
+
+        <article class="panel hour-panel">
+          <div class="panel-header">
+            <div><p class="panel-kicker">SALES ACTIVITY</p><h2>Revenue by hour</h2></div>
+            <button class="more-button" type="button" aria-label="More options">•••</button>
+          </div>
+          <div class="peak-callout"><span class="pulse"></span><div><small>Peak performance</small><strong id="peakHour">19:00</strong></div><b id="peakRevenue">$2.41M</b></div>
+          <div class="bar-chart" id="hourChart" aria-label="Revenue by hour bar chart"></div>
+        </article>
+
+        <article class="panel products-panel" id="products">
+          <div class="panel-header">
+            <div><p class="panel-kicker">CATALOG</p><h2>Top products</h2></div>
+            <button class="text-button" type="button" id="viewProducts">View all <span>→</span></button>
+          </div>
+          <div class="product-list" id="productList"></div>
+        </article>
+
+        <article class="panel markets-panel" id="cities">
+          <div class="panel-header">
+            <div><p class="panel-kicker">MARKETS</p><h2>Sales by city</h2></div>
+            <button class="more-button" type="button" aria-label="More options">•••</button>
+          </div>
+          <div class="market-layout">
+            <div class="donut-wrap">
+              <div class="donut" id="cityDonut"><div><strong id="cityShare">24%</strong><span>San Francisco</span></div></div>
+            </div>
+            <div class="city-list" id="cityList"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span>✓</span><span id="toastMessage">Report exported successfully</span>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
